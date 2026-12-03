@@ -3,6 +3,7 @@
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\FlavorController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProductController;
@@ -24,6 +25,14 @@ Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,
 Route::middleware('auth')->group(function () {
     Route::view('/admin', 'admin.dashboard')->name('admin.dashboard');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    // Kelola rasa produk
+    Route::get('/admin/rasa', [FlavorController::class, 'index'])->name('flavors.index');
+    Route::get('/admin/rasa/tambah', [FlavorController::class, 'create'])->name('flavors.create');
+    Route::post('/admin/rasa', [FlavorController::class, 'store'])->name('flavors.store');
+    Route::get('/admin/rasa/{flavor}/edit', [FlavorController::class, 'edit'])->name('flavors.edit');
+    Route::put('/admin/rasa/{flavor}', [FlavorController::class, 'update'])->name('flavors.update');
+    Route::delete('/admin/rasa/{flavor}', [FlavorController::class, 'destroy'])->name('flavors.destroy');
 
     // Kelola galeri (Marsha) ditaruh di sini juga
 });

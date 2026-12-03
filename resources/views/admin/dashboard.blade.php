@@ -12,6 +12,7 @@
     <section class="section section--tight">
         <div class="wrap">
             <div class="actions">
+                <a href="{{ route('flavors.index') }}" class="btn">Kelola Rasa Produk</a>
 
                 <form action="/logout" method="POST">
                     @csrf
