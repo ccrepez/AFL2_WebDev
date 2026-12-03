@@ -417,3 +417,23 @@ a:focus-visible,
 
 .actions form { margin: 0; }
 .actions button { font: inherit; cursor: pointer; }
+
+/* Pencarian dan pagination galeri */
+.search-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1rem; }
+.search-form input {
+    flex: 1;
+    min-width: 0;
+    max-width: 360px;
+    font: inherit;
+    padding: 0.6rem 0.9rem;
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--cocoa);
+}
+.search-form button { font: inherit; cursor: pointer; }
+
+.pagination { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 2rem 0 0; }
+.pagination li > * { display: block; min-width: 40px; padding: 6px 12px; border: 2px solid var(--line); border-radius: 999px; text-align: center; text-decoration: none; }
+.pagination .active > * { background: var(--cocoa); border-color: var(--cocoa); color: var(--milk); }
+.pagination .disabled > * { opacity: 0.4; }

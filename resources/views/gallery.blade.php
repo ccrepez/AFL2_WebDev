@@ -21,6 +21,12 @@
     <section class="section">
         <div class="wrap">
             <h2>Foto Produk</h2>
+
+            <form action="{{ route('gallery') }}" method="GET" class="search-form">
+                <input type="text" name="search" value="{{ $search }}" placeholder="Cari foto, contoh: strawberry">
+                <button type="submit" class="btn btn--small">Cari</button>
+            </form>
+
             <div class="gallery">
                 @foreach ($galleries as $photo)
                     <figure>
@@ -29,6 +35,12 @@
                     </figure>
                 @endforeach
             </div>
+
+            @if ($galleries->isEmpty())
+                <p>Foto dengan kata "{{ $search }}" tidak ditemukan.</p>
+            @endif
+
+            {{ $galleries->links('pagination::bootstrap-4') }}
         </div>
     </section>
 @endsection
