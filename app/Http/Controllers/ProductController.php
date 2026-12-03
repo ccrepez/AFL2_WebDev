@@ -17,11 +17,9 @@ class ProductController extends Controller
         ]);
     }
 
-    public function show($slug)
+    public function show(Product $product)
     {
-        $product = Product::with(['sizes', 'flavors', 'galleries'])
-            ->where('slug', $slug)
-            ->firstOrFail();
+        $product->load(['sizes', 'flavors', 'galleries']);
 
         $others = Product::with('sizes')
             ->where('id', '!=', $product->id)
