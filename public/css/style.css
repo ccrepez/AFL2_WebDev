@@ -399,3 +399,21 @@ a:focus-visible,
     border-radius: 14px;
 }
 .gallery figcaption { margin-top: 6px; font-size: 0.95rem; color: var(--cocoa-soft); }
+
+/* Form login dan admin */
+.form { display: grid; gap: 8px; max-width: 420px; }
+.form label { font-weight: 700; margin-top: 8px; }
+.form input,
+.form select {
+    font: inherit;
+    padding: 0.6rem 0.9rem;
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--cocoa);
+}
+.form button { margin-top: 16px; justify-self: start; cursor: pointer; }
+.error { margin: 0; color: #B3261E; font-size: 0.95rem; }
+
+.actions form { margin: 0; }
+.actions button { font: inherit; cursor: pointer; }

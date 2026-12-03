@@ -10,6 +10,9 @@
             <a href="{{ route('gallery') }}" class="{{ request()->routeIs('gallery') ? 'is-active' : '' }}">Galeri</a>
             <a href="{{ route('contact') }}" class="{{ request()->routeIs('contact') ? 'is-active' : '' }}">Cara Pemesanan</a>
             <a href="{{ route('about') }}" class="{{ request()->routeIs('about') ? 'is-active' : '' }}">Tentang Kami</a>
+            @auth
+                <a href="{{ route('admin.dashboard') }}" class="{{ request()->is('admin*') ? 'is-active' : '' }}">Admin</a>
+            @endauth
         </nav>
 
         <a href="https://wa.me/6289525773195?text=Halo%20Divija%2C%20saya%20ingin%20memesan%20produk%20Anda." class="btn btn--small" target="_blank" rel="noopener">Pesan</a>
