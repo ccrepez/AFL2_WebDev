@@ -446,3 +446,6 @@ a:focus-visible,
 .admin-table button { font: inherit; cursor: pointer; }
 .admin-table__actions { display: flex; gap: 8px; }
 .admin-table__actions form { margin: 0; }
+.admin-thumb { border-radius: 10px; object-fit: cover; }
+.admin-table td { vertical-align: middle; }
+.form small { color: var(--cocoa-soft); }

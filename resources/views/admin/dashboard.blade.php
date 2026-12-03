@@ -13,6 +13,7 @@
         <div class="wrap">
             <div class="actions">
                 <a href="{{ route('flavors.index') }}" class="btn">Kelola Rasa Produk</a>
+                <a href="{{ route('galleries.index') }}" class="btn">Kelola Galeri</a>
 
                 <form action="/logout" method="POST">
                     @csrf

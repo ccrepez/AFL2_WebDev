@@ -35,4 +35,10 @@ Route::middleware('auth')->group(function () {
     Route::delete('/admin/rasa/{flavor}', [FlavorController::class, 'destroy'])->name('flavors.destroy');
 
     // Kelola galeri (Marsha) ditaruh di sini juga
+    Route::get('/admin/galeri', [GalleryController::class, 'manage'])->name('galleries.index');
+    Route::get('/admin/galeri/tambah', [GalleryController::class, 'create'])->name('galleries.create');
+    Route::post('/admin/galeri', [GalleryController::class, 'store'])->name('galleries.store');
+    Route::get('/admin/galeri/{gallery}/edit', [GalleryController::class, 'edit'])->name('galleries.edit');
+    Route::put('/admin/galeri/{gallery}', [GalleryController::class, 'update'])->name('galleries.update');
+    Route::delete('/admin/galeri/{gallery}', [GalleryController::class, 'destroy'])->name('galleries.destroy');
 });
