@@ -2,15 +2,16 @@
 @section('title', $product->name . ' | Divija')
 
 @section('content')
-    <section class="section">
+    <section class="section section--tight-top">
         <div class="wrap product tone-{{ $product->accent }}">
             <figure class="product__photo">
-                <img src="{{ asset($product->image) }}" alt="Produk {{ $product->name }}">
+                <img src="{{ asset($product->image) }}" alt="Produk {{ $product->name }}" width="900" height="900">
+                <span class="sticker">Homemade</span>
             </figure>
 
             <div class="product__info">
                 <a href="{{ route('products.index') }}" class="text-link text-link--back">Kembali ke menu</a>
-                <h1>{{ $product->name }}</h1>
+                <h1 class="display">{{ $product->name }}</h1>
                 <p class="script script--large">{{ $product->tagline }}</p>
                 <p class="lead">{{ $product->description }}</p>
 
@@ -24,31 +25,40 @@
                 @endif
 
                 <h2 class="small-heading">Ukuran dan harga</h2>
-                <table class="price-table">
-                    <tbody>
-                        @foreach ($product->sizes as $size)
-                            <tr>
-                                <th scope="row">{{ $size->label }}</th>
-                                <td>{{ $size->volume_ml }} ml</td>
-                                <td class="price-table__price">{{ $size->formattedPrice() }}</td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+                <ul class="size-boxes">
+                    @foreach ($product->sizes as $size)
+                        <li>
+                            <span class="size-boxes__label">{{ $size->label }}</span>
+                            <span class="size-boxes__ml">{{ $size->volume_ml }} ml</span>
+                            <strong>{{ $size->formattedPrice() }}</strong>
+                        </li>
+                    @endforeach
+                </ul>
 
-                <a href="https://wa.me/6289525773195?text={{ rawurlencode('Halo Divija, saya ingin memesan ' . $product->name . '.') }}" class="btn" target="_blank" rel="noopener">Pesan melalui WhatsApp</a>
+                <a href="https://wa.me/6289525773195?text={{ rawurlencode('Halo Divija, saya ingin memesan ' . $product->name . '.') }}" class="btn" target="_blank" rel="noopener">
+                    @include('partials.icon', ['name' => 'chat']) Pesan via WhatsApp
+                </a>
             </div>
         </div>
     </section>
 
+    <section class="wrap section--features">
+        @include('partials.features')
+    </section>
+
     @if ($product->galleries->isNotEmpty())
-        <section class="section section--tight">
+        <section class="section">
             <div class="wrap">
-                <h2>Foto {{ $product->name }}</h2>
+                <div class="section-head">
+                    <div>
+                        <p class="eyebrow">Galeri</p>
+                        <h2 class="display">Foto {{ $product->name }}</h2>
+                    </div>
+                </div>
                 <div class="gallery">
                     @foreach ($product->galleries as $photo)
                         <figure>
-                            <img src="{{ asset($photo->image) }}" alt="{{ $photo->title }}" loading="lazy">
+                            <img src="{{ str_starts_with($photo->image, 'images/') ? asset($photo->image) : asset('storage/' . $photo->image) }}" alt="{{ $photo->title }}" loading="lazy">
                             <figcaption>{{ $photo->title }}</figcaption>
                         </figure>
                     @endforeach
@@ -57,16 +67,24 @@
         </section>
     @endif
 
-    <section class="section section--oat">
-        <div class="wrap">
-            <h2>Produk lainnya</h2>
+    <section class="wrap section--bottom">
+        <div class="panel panel--yellow">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">Coba juga</p>
+                    <h2 class="display">Produk lainnya</h2>
+                </div>
+            </div>
             <ul class="other-list">
                 @foreach ($others as $other)
                     <li class="tone-{{ $other->accent }}">
                         <a href="{{ route('products.show', $other->slug) }}">
-                            <span class="other-list__name">{{ $other->name }}</span>
-                            <span class="script">{{ $other->tagline }}</span>
-                            <span class="other-list__price">mulai dari {{ $other->startingPrice() }}</span>
+                            <img src="{{ asset($other->image) }}" alt="" loading="lazy">
+                            <span>
+                                <span class="other-list__name">{{ $other->name }}</span>
+                                <span class="other-list__tagline">{{ $other->tagline }}</span>
+                                <span class="other-list__price">mulai {{ $other->startingPrice() }}</span>
+                            </span>
                         </a>
                     </li>
                 @endforeach

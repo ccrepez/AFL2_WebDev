@@ -14,7 +14,7 @@ class ProductSeeder extends Seeder
             'slug' => 'soya-milk',
             'tagline' => 'Susu kedelai pilihan',
             'description' => 'Susu kedelai olahan sendiri dalam kemasan botol. Tersedia dalam tiga pilihan rasa: original, strawberry, dan chocolate.',
-            'image' => 'images/products/soya-milk/three-sizes-with-soybeans.jpeg',
+            'image' => 'images/catalog/soya-milk.jpg',
             'accent' => 'mustard',
             'sort_order' => 1,
         ]);
@@ -24,7 +24,7 @@ class ProductSeeder extends Seeder
             'slug' => 'aluna',
             'tagline' => 'Sari kacang hijau + kacang almond',
             'description' => 'Perpaduan sari kacang hijau dan kacang almond yang bergizi. Tanpa pengawet dan menggunakan 100% gula asli.',
-            'image' => 'images/products/aluna/aluna-bottle.jpeg',
+            'image' => 'images/catalog/aluna.jpg',
             'accent' => 'olive',
             'sort_order' => 2,
         ]);
@@ -34,8 +34,8 @@ class ProductSeeder extends Seeder
             'slug' => 'jemi',
             'tagline' => 'Jelly milk',
             'description' => 'Susu segar dengan potongan jelly lembut, dikemas dalam botol satu liter.',
-            'image' => 'images/products/jemi/jemi-three-bottles-ultra-milk.jpeg',
-            'accent' => 'cocoa',
+            'image' => 'images/catalog/jemi.jpg',
+            'accent' => 'sky',
             'sort_order' => 3,
         ]);
     }
