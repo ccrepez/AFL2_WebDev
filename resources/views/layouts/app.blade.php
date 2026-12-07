@@ -21,6 +21,17 @@
 
     @include('partials.footer')
     <script>
+        const accountMenu = document.querySelector('.account-menu');
+
+        if (accountMenu) {
+            document.addEventListener('click', (event) => {
+                if (!accountMenu.contains(event.target)) accountMenu.open = false;
+            });
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') accountMenu.open = false;
+            });
+        }
+
         document.querySelectorAll('.password-toggle').forEach((button) => {
             const input = button.previousElementSibling;
             button.addEventListener('click', () => {

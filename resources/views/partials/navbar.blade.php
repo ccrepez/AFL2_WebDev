@@ -27,14 +27,18 @@
 
         <div class="header-account">
             @auth
-                <form action="{{ route('logout') }}" method="POST">
-                    @csrf
-                    <button type="submit" class="btn btn--ghost btn--small">Keluar</button>
-                </form>
-                <span class="account-chip" title="{{ auth()->user()->name }}">
-                    <span class="account-chip__avatar" aria-hidden="true">{{ Str::upper(Str::substr(auth()->user()->name, 0, 1)) }}</span>
-                    <span class="account-chip__name">{{ auth()->user()->name }}</span>
-                </span>
+                <details class="account-menu">
+                    <summary class="account-chip" title="{{ auth()->user()->name }}">
+                        <span class="account-chip__avatar" aria-hidden="true">{{ Str::upper(Str::substr(auth()->user()->name, 0, 1)) }}</span>
+                        <span class="account-chip__name">{{ auth()->user()->name }}</span>
+                    </summary>
+                    <div class="account-menu__panel">
+                        <form action="{{ route('logout') }}" method="POST">
+                            @csrf
+                            <button type="submit" class="account-menu__item">@include('partials.icon', ['name' => 'logout']) Keluar</button>
+                        </form>
+                    </div>
+                </details>
             @else
                 <a href="{{ route('login') }}" class="btn btn--ghost btn--small {{ request()->routeIs('login', 'register') ? 'is-current' : '' }}">Masuk</a>
             @endauth

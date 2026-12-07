@@ -33,6 +33,9 @@
         @case('chevron-right')
             <path d="M9 5l7 7-7 7"/>
             @break
+        @case('logout')
+            <path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5"/><path d="M10 12h10"/><path d="M16 8l4 4-4 4"/>
+            @break
         @case('bean')
             <ellipse cx="9" cy="10" rx="4" ry="5.5" transform="rotate(-25 9 10)"/><ellipse cx="16" cy="15" rx="3.5" ry="5" transform="rotate(30 16 15)"/>
             @break
