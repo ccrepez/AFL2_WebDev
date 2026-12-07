@@ -73,19 +73,28 @@
                 <a href="{{ route('products.index') }}" class="text-link">Lihat semua @include('partials.icon', ['name' => 'arrow'])</a>
             </div>
 
+            @php
+                $favorites = [
+                    ['slug' => 'soya-milk', 'name' => 'Soya Milk Original', 'note' => 'Gurih, lembut, rasa kedelai asli', 'image' => 'images/catalog/soya-original.jpg', 'tone' => 'cream', 'badge' => 'Terlaris'],
+                    ['slug' => 'soya-milk', 'name' => 'Soya Milk Strawberry', 'note' => 'Manis segar dengan aroma stroberi', 'image' => 'images/catalog/soya-strawberry.jpg', 'tone' => 'pink', 'badge' => 'Favorit'],
+                    ['slug' => 'aluna', 'name' => 'Aluna', 'note' => 'Sari kacang hijau dan almond', 'image' => 'images/catalog/aluna.jpg', 'tone' => 'olive', 'badge' => 'Bergizi'],
+                    ['slug' => 'jemi', 'name' => 'Jemi Jelly Milk', 'note' => 'Susu segar dengan jelly lembut', 'image' => 'images/catalog/jemi.jpg', 'tone' => 'sky', 'badge' => 'Isi jelly'],
+                ];
+            @endphp
             <ul class="card-grid">
                 @foreach ($favorites as $card)
-                    <li class="flavor-card tone-{{ $card->tone }}">
-                        <a href="{{ route('products.show', $card->product->slug) }}" class="flavor-card__photo">
-                            <img src="{{ asset($card->image) }}" alt="{{ $card->name }}" loading="lazy" width="1000" height="1491">
-                            <span class="badge">{{ $card->badge }}</span>
+                    @php($product = $products->firstWhere('slug', $card['slug']))
+                    <li class="flavor-card tone-{{ $card['tone'] }}">
+                        <a href="{{ route('products.show', $product->slug) }}" class="flavor-card__photo">
+                            <img src="{{ asset($card['image']) }}" alt="{{ $card['name'] }}" loading="lazy" width="1000" height="1491">
+                            <span class="badge">{{ $card['badge'] }}</span>
                         </a>
                         <div class="flavor-card__body">
-                            <h3><a href="{{ route('products.show', $card->product->slug) }}">{{ $card->name }}</a></h3>
-                            <p>{{ $card->note }}</p>
+                            <h3><a href="{{ route('products.show', $product->slug) }}">{{ $card['name'] }}</a></h3>
+                            <p>{{ $card['note'] }}</p>
                             <div class="flavor-card__foot">
-                                <span class="price"><small>mulai</small> {{ $card->product->startingPrice() }}</span>
-                                <a href="https://wa.me/6289525773195?text={{ rawurlencode('Halo Divija, saya ingin memesan ' . $card->name . '.') }}" class="btn btn--tiny" target="_blank" rel="noopener" aria-label="Pesan {{ $card->name }}">
+                                <span class="price"><small>mulai</small> {{ $product->startingPrice() }}</span>
+                                <a href="https://wa.me/6289525773195?text={{ rawurlencode('Halo Divija, saya ingin memesan ' . $card['name'] . '.') }}" class="btn btn--tiny" target="_blank" rel="noopener" aria-label="Pesan {{ $card['name'] }}">
                                     pesan @include('partials.icon', ['name' => 'plus'])
                                 </a>
                             </div>

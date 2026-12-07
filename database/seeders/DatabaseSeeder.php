@@ -14,7 +14,6 @@ class DatabaseSeeder extends Seeder
             ProductSizeSeeder::class,
             ProductFlavorSeeder::class,
             GallerySeeder::class,
-            FavoriteSeeder::class,
         ]);
     }
 }

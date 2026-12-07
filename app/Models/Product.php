@@ -23,11 +23,6 @@ class Product extends Model
         return $this->hasMany(Gallery::class);
     }
 
-    public function favorites()
-    {
-        return $this->hasMany(Favorite::class);
-    }
-
     public function startingPrice()
     {
         $min = $this->sizes->min('price');

@@ -51,11 +51,10 @@ class ModuleFeaturesTest extends TestCase
         $this->get('/produk/tidak-ada')->assertNotFound();
     }
 
-    public function test_home_shows_favorite_cards_from_database(): void
+    public function test_home_shows_favorite_cards(): void
     {
         $this->get('/')
             ->assertOk()
-            ->assertViewHas('favorites', fn ($favorites) => $favorites->count() === 4)
             ->assertSeeInOrder(['Soya Milk Original', 'Soya Milk Strawberry', 'Aluna', 'Jemi Jelly Milk']);
     }
 
