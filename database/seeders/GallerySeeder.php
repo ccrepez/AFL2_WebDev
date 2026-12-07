@@ -14,13 +14,6 @@ class GallerySeeder extends Seeder
         $aluna = Product::where('slug', 'aluna')->first();
         $jemi = Product::where('slug', 'jemi')->first();
 
-        Gallery::create([
-            'product_id' => null,
-            'title' => 'Daftar menu dan harga Divija',
-            'category' => 'poster',
-            'image' => 'images/poster/menu-divija.jpg',
-        ]);
-
         Gallery::create(['product_id' => $soya->id, 'title' => 'Soya Milk original ukuran 250 ml', 'category' => 'produk', 'image' => 'images/catalog/gallery/original-250ml.jpg']);
         Gallery::create(['product_id' => $soya->id, 'title' => 'Soya Milk original ukuran 500 ml', 'category' => 'produk', 'image' => 'images/catalog/gallery/original-500ml.jpg']);
         Gallery::create(['product_id' => $soya->id, 'title' => 'Soya Milk original ukuran 1000 ml', 'category' => 'produk', 'image' => 'images/catalog/gallery/original-1000ml.jpg']);

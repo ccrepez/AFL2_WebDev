@@ -10,8 +10,8 @@
                 <p class="hero__script">homemade for you</p>
                 <p class="lead">Divija adalah usaha minuman botol rumahan yang berkomitmen menyajikan minuman bergizi dan menyegarkan. Setiap botol diolah sendiri dari bahan pilihan, tanpa pengawet, dan menggunakan gula asli.</p>
             </div>
-            <div class="hero__visual">
-                <img src="{{ asset('images/catalog/hero-lineup.png') }}" alt="Botol-botol produk Divija" width="1239" height="1025">
+            <div class="hero__visual hero__visual--photo">
+                <img src="{{ asset('images/catalog/gallery/strawberry-250ml-and-500ml.jpg') }}" alt="Soya Milk Strawberry ukuran 250 ml dan 500 ml" width="1000" height="1491">
             </div>
         </div>
     </section>

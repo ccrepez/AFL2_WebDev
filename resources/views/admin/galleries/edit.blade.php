@@ -32,7 +32,7 @@
 
                 <label>Gambar Saat Ini</label>
                 @if ($gallery->image)
-                    <img src="{{ str_starts_with($gallery->image, 'images/') ? asset($gallery->image) : asset('storage/' . $gallery->image) }}" alt="{{ $gallery->title }}" width="150" class="admin-thumb">
+                    <img src="{{ $gallery->image_url }}" alt="{{ $gallery->title }}" width="150" class="admin-thumb">
                 @endif
 
                 <label for="image">Gambar Baru</label>

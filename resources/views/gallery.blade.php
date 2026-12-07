@@ -6,7 +6,7 @@
         <div class="wrap">
             <p class="eyebrow">Galeri</p>
             <h1 class="display">Intip botol-botol Divija</h1>
-            <p class="lead">Dokumentasi produk dan daftar menu resmi Divija.</p>
+            <p class="lead">Dokumentasi produk-produk Divija.</p>
         </div>
     </section>
 
@@ -21,7 +21,7 @@
             <div class="gallery">
                 @foreach ($galleries as $photo)
                     <figure>
-                        <img src="{{ str_starts_with($photo->image, 'images/') ? asset($photo->image) : asset('storage/' . $photo->image) }}" alt="{{ $photo->title }}" loading="lazy">
+                        <img src="{{ $photo->image_url }}" alt="{{ $photo->title }}" loading="lazy">
                         <figcaption>{{ $photo->title }}</figcaption>
                     </figure>
                 @endforeach
@@ -35,17 +35,4 @@
         </div>
     </section>
 
-    @if ($poster)
-        <section class="wrap section--bottom">
-            <div class="panel panel--yellow poster">
-                <div class="poster__text">
-                    <p class="eyebrow">Poster menu</p>
-                    <h2 class="display">Daftar menu &amp; harga resmi</h2>
-                    <p>Simpan atau bagikan poster ini ke teman dan keluarga.</p>
-                    <a href="{{ asset($poster->image) }}" class="btn" target="_blank" rel="noopener">Buka ukuran penuh</a>
-                </div>
-                <img src="{{ asset($poster->image) }}" alt="{{ $poster->title }}" loading="lazy">
-            </div>
-        </section>
-    @endif
 @endsection

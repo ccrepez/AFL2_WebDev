@@ -17,14 +17,19 @@ Route::get('/produk/{product:slug}', [ProductController::class, 'show'])->name('
 Route::get('/galeri', [GalleryController::class, 'index'])->name('gallery');
 Route::get('/kontak', [ContactController::class, 'index'])->name('contact');
 
-// Login
-Route::view('/login', 'login')->name('login');
-Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
+// Login dan register, untuk admin maupun user biasa
+Route::middleware('guest')->group(function () {
+    Route::view('/login', 'login')->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
+    Route::view('/register', 'register')->name('register');
+    Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:5,1');
+});
 
-// Halaman admin, hanya bisa dibuka kalau sudah login
-Route::middleware('auth')->group(function () {
+Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+
+// Halaman admin, hanya untuk akun admin
+Route::middleware(['auth', 'admin'])->group(function () {
     Route::view('/admin', 'admin.dashboard')->name('admin.dashboard');
-    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     // Kelola rasa produk
     Route::get('/admin/rasa', [FlavorController::class, 'index'])->name('flavors.index');

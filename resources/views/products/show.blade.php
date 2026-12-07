@@ -58,7 +58,7 @@
                 <div class="gallery">
                     @foreach ($product->galleries as $photo)
                         <figure>
-                            <img src="{{ str_starts_with($photo->image, 'images/') ? asset($photo->image) : asset('storage/' . $photo->image) }}" alt="{{ $photo->title }}" loading="lazy">
+                            <img src="{{ $photo->image_url }}" alt="{{ $photo->title }}" loading="lazy">
                             <figcaption>{{ $photo->title }}</figcaption>
                         </figure>
                     @endforeach

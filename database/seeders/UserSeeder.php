@@ -10,10 +10,14 @@ class UserSeeder extends Seeder
 {
     public function run(): void
     {
-        User::create([
+        $admin = User::create([
             'name' => 'Admin Divija',
             'email' => 'admin@divija.com',
             'password' => Hash::make('admin123'),
         ]);
+
+        // is_admin sengaja tidak fillable supaya tidak bisa diisi lewat form register
+        $admin->is_admin = true;
+        $admin->save();
     }
 }

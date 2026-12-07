@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Gallery;
 use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
 class GalleryController extends Controller
@@ -13,16 +14,13 @@ class GalleryController extends Controller
     {
         $search = $request->query('search', '');
 
-        $poster = Gallery::where('category', 'poster')->first();
-
         $galleries = Gallery::where('category', 'produk')
-            ->where('title', 'like', '%' . $search . '%')
+            ->where('title', 'like', '%'.$search.'%')
             ->orderBy('id')
-            ->paginate(8)
+            ->paginate(6)
             ->withQueryString();
 
         return view('gallery', [
-            'poster' => $poster,
             'galleries' => $galleries,
             'search' => $search,
         ]);
@@ -51,23 +49,10 @@ class GalleryController extends Controller
 
     public function store(Request $request)
     {
-        $data = $request->validate([
-            'product_id' => 'required|exists:products,id',
-            'title' => 'required|string|max:255',
-            'image' => 'required|image|max:2048',
-        ], [
-            'product_id.required' => 'Pilih produk terkait.',
-            'product_id.exists' => 'Produk yang dipilih tidak ditemukan.',
-            'title.required' => 'Judul foto wajib diisi.',
-            'title.max' => 'Judul foto maksimal 255 karakter.',
-            'image.required' => 'Pilih gambar yang akan diunggah.',
-            'image.image' => 'File harus berupa gambar.',
-            'image.max' => 'Ukuran gambar maksimal 2 MB.',
-        ]);
+        $data = $this->validatePhoto($request, true);
 
         $data['category'] = 'produk';
-        $data['image'] = $request->file('image')
-            ->store('galleries', 'public');
+        $data['image'] = $request->file('image')->store('galleries', 'public');
 
         Gallery::create($data);
 
@@ -86,30 +71,14 @@ class GalleryController extends Controller
 
     public function update(Request $request, Gallery $gallery)
     {
-        $data = $request->validate([
-            'product_id' => 'required|exists:products,id',
-            'title' => 'required|string|max:255',
-            'image' => 'nullable|image|max:2048',
-        ], [
-            'product_id.required' => 'Pilih produk terkait.',
-            'product_id.exists' => 'Produk yang dipilih tidak ditemukan.',
-            'title.required' => 'Judul foto wajib diisi.',
-            'title.max' => 'Judul foto maksimal 255 karakter.',
-            'image.image' => 'File harus berupa gambar.',
-            'image.max' => 'Ukuran gambar maksimal 2 MB.',
-        ]);
-
-        $gallery->product_id = $data['product_id'];
-        $gallery->title = $data['title'];
-        $gallery->save();
+        $data = $this->validatePhoto($request, false);
 
         if ($request->hasFile('image')) {
-            $old = $gallery->image;
-            $gallery->image = $request->file('image')
-                ->store('galleries', 'public');
-            $gallery->save();
-            if ($old) Storage::disk('public')->delete($old);
+            Storage::disk('public')->delete($gallery->image);
+            $data['image'] = $request->file('image')->store('galleries', 'public');
         }
+
+        $gallery->update($data);
 
         return redirect('/admin/galeri')->with('success', 'Foto berhasil diubah.');
     }
@@ -123,5 +92,25 @@ class GalleryController extends Controller
         $gallery->delete();
 
         return redirect('/admin/galeri')->with('success', 'Foto berhasil dihapus.');
+    }
+
+    /**
+     * @return array{product_id: int, title: string, image?: UploadedFile}
+     */
+    private function validatePhoto(Request $request, bool $imageRequired): array
+    {
+        return $request->validate([
+            'product_id' => 'required|exists:products,id',
+            'title' => 'required|string|max:255',
+            'image' => ($imageRequired ? 'required' : 'nullable').'|image|max:2048',
+        ], [
+            'product_id.required' => 'Pilih produk terkait.',
+            'product_id.exists' => 'Produk yang dipilih tidak ditemukan.',
+            'title.required' => 'Judul foto wajib diisi.',
+            'title.max' => 'Judul foto maksimal 255 karakter.',
+            'image.required' => 'Pilih gambar yang akan diunggah.',
+            'image.image' => 'File harus berupa gambar.',
+            'image.max' => 'Ukuran gambar maksimal 2 MB.',
+        ]);
     }
 }
