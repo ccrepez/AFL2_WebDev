@@ -74,11 +74,15 @@ class GalleryController extends Controller
         $data = $this->validatePhoto($request, false);
 
         if ($request->hasFile('image')) {
-            Storage::disk('public')->delete($gallery->image);
             $data['image'] = $request->file('image')->store('galleries', 'public');
         }
 
+        $oldImage = $gallery->image;
         $gallery->update($data);
+
+        if ($gallery->wasChanged('image')) {
+            Storage::disk('public')->delete($oldImage);
+        }
 
         return redirect('/admin/galeri')->with('success', 'Foto berhasil diubah.');
     }
