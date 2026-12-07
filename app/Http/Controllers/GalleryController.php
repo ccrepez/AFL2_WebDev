@@ -39,11 +39,7 @@ class GalleryController extends Controller
 
     public function create()
     {
-        $products = Product::orderBy('sort_order')->get();
-
-        return view('admin.galleries.create', [
-            'products' => $products,
-        ]);
+        return $this->form(new Gallery);
     }
 
     public function store(Request $request)
@@ -60,12 +56,7 @@ class GalleryController extends Controller
 
     public function edit(Gallery $gallery)
     {
-        $products = Product::orderBy('sort_order')->get();
-
-        return view('admin.galleries.edit', [
-            'gallery' => $gallery,
-            'products' => $products,
-        ]);
+        return $this->form($gallery);
     }
 
     public function update(Request $request, Gallery $gallery)
@@ -111,6 +102,14 @@ class GalleryController extends Controller
             'image.required' => 'Pilih gambar yang akan diunggah.',
             'image.image' => 'File harus berupa gambar.',
             'image.max' => 'Ukuran gambar maksimal 2 MB.',
+        ]);
+    }
+
+    private function form(Gallery $gallery)
+    {
+        return view('admin.galleries.form', [
+            'gallery' => $gallery,
+            'products' => Product::orderBy('sort_order')->get(),
         ]);
     }
 }

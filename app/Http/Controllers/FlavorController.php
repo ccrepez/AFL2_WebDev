@@ -22,11 +22,7 @@ class FlavorController extends Controller
 
     public function create()
     {
-        $products = Product::orderBy('sort_order')->get();
-
-        return view('admin.flavors.create', [
-            'products' => $products,
-        ]);
+        return $this->form(new ProductFlavor);
     }
 
     public function store(Request $request)
@@ -40,12 +36,7 @@ class FlavorController extends Controller
 
     public function edit(ProductFlavor $flavor)
     {
-        $products = Product::orderBy('sort_order')->get();
-
-        return view('admin.flavors.edit', [
-            'flavor' => $flavor,
-            'products' => $products,
-        ]);
+        return $this->form($flavor);
     }
 
     public function update(Request $request, ProductFlavor $flavor)
@@ -86,6 +77,14 @@ class FlavorController extends Controller
             'name.min' => 'Nama rasa minimal 2 karakter.',
             'name.max' => 'Nama rasa maksimal 50 karakter.',
             'name.unique' => 'Rasa ini sudah ada di produk tersebut.',
+        ]);
+    }
+
+    private function form(ProductFlavor $flavor)
+    {
+        return view('admin.flavors.form', [
+            'flavor' => $flavor,
+            'products' => Product::orderBy('sort_order')->get(),
         ]);
     }
 }
