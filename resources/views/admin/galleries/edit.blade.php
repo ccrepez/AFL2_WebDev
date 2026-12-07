@@ -11,7 +11,7 @@
 
     <section class="section section--tight">
         <div class="wrap">
-            <form action="{{ route('galleries.update', $gallery) }}" method="POST" enctype="multipart/form-data" class="form">
+            <form action="{{ route('galleries.update', $gallery) }}" method="POST" enctype="multipart/form-data" class="form form--card">
                 @csrf
                 @method('PUT')
 

@@ -11,7 +11,7 @@
 
     <section class="section section--tight">
         <div class="wrap">
-            <form action="{{ route('flavors.store') }}" method="POST" class="form">
+            <form action="{{ route('flavors.store') }}" method="POST" class="form form--card">
                 @csrf
 
                 <label for="product_id">Produk</label>
