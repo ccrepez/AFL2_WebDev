@@ -16,7 +16,6 @@ class UserSeeder extends Seeder
             'password' => Hash::make('admin123'),
         ]);
 
-        // is_admin sengaja tidak fillable supaya tidak bisa diisi lewat form register
         $admin->is_admin = true;
         $admin->save();
     }

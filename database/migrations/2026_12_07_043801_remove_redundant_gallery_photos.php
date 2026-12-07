@@ -5,9 +5,6 @@ use Illuminate\Support\Facades\DB;
 
 return new class extends Migration
 {
-    /**
-     * Hapus foto galeri lama yang produk/rasanya sudah punya foto katalog baru.
-     */
     public function up(): void
     {
         DB::table('galleries')->whereIn('image', [
@@ -21,8 +18,5 @@ return new class extends Migration
         ])->delete();
     }
 
-    public function down(): void
-    {
-        //
-    }
+    public function down(): void {}
 };

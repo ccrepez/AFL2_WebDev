@@ -5,9 +5,6 @@ use Illuminate\Support\Facades\DB;
 
 return new class extends Migration
 {
-    /**
-     * Arahkan foto produk dan galeri bawaan ke versi katalog yang sudah diedit.
-     */
     public function up(): void
     {
         $products = [
@@ -20,7 +17,6 @@ return new class extends Migration
             DB::table('products')->where('slug', $slug)->update(['image' => $image]);
         }
 
-        // Foto Jemi sekarang berlatar biru, jadi aksennya ikut biru
         DB::table('products')->where('slug', 'jemi')->update(['accent' => 'sky']);
 
         DB::table('galleries')->where('image', 'like', 'images/products/%')->get()
@@ -32,8 +28,5 @@ return new class extends Migration
             });
     }
 
-    public function down(): void
-    {
-        //
-    }
+    public function down(): void {}
 };

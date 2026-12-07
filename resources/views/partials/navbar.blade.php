@@ -4,7 +4,6 @@
             <img src="{{ asset('images/brand/logo-divija.png') }}" alt="Divija">
         </a>
 
-        {{-- Menu mobile cukup pakai checkbox + CSS, tanpa JavaScript --}}
         <input type="checkbox" id="nav-toggle" class="nav-toggle">
         <label for="nav-toggle" class="nav-burger" aria-label="Buka menu">
             <span></span><span></span><span></span>
@@ -23,7 +22,6 @@
 
         <div class="header-account">
             @auth
-                {{-- Nama akun hanya penanda, belum ada halaman profil --}}
                 <span class="account-chip" title="{{ auth()->user()->name }}">
                     <span class="account-chip__avatar" aria-hidden="true">{{ Str::upper(Str::substr(auth()->user()->name, 0, 1)) }}</span>
                     <span class="account-chip__name">{{ auth()->user()->name }}</span>

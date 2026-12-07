@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\Gallery;
 use App\Models\Product;
 use Illuminate\Http\Request;
-use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
 class GalleryController extends Controller
@@ -98,9 +97,6 @@ class GalleryController extends Controller
         return redirect('/admin/galeri')->with('success', 'Foto berhasil dihapus.');
     }
 
-    /**
-     * @return array{product_id: int, title: string, image?: UploadedFile}
-     */
     private function validatePhoto(Request $request, bool $imageRequired): array
     {
         return $request->validate([

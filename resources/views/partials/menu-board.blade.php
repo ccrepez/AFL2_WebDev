@@ -1,4 +1,3 @@
-{{-- Papan harga: satu baris per produk, ukuran tampil sebagai kotak harga --}}
 <ul class="menu-board">
     @foreach ($products as $product)
         <li class="menu-row tone-{{ $product->accent }}">

@@ -5,9 +5,6 @@ use Illuminate\Support\Facades\DB;
 
 return new class extends Migration
 {
-    /**
-     * Tambah foto katalog Jemi ukuran kecil ke galeri dan rapikan judul foto Jemi 1000 ml.
-     */
     public function up(): void
     {
         $jemi = DB::table('products')->where('slug', 'jemi')->first();

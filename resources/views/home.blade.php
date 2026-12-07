@@ -2,7 +2,6 @@
 @section('body_class', 'is-home')
 
 @section('content')
-    {{-- Video produk: default Soya Milk original, tombol next untuk ganti video --}}
     @php
         $slides = [
             ['video' => 'soya-original', 'slug' => 'soya-milk', 'name' => 'Soya Milk Original', 'note' => 'Gurih, lembut, rasa kedelai asli', 'tone' => 'cream'],
@@ -38,7 +37,6 @@
         <a href="#hero" class="showreel__scroll">Scroll</a>
     </section>
 
-    {{-- Hero --}}
     <section id="hero" class="stack-card">
         <div class="wrap">
         <div class="hero">
@@ -61,12 +59,10 @@
         </div>
     </section>
 
-    {{-- Keunggulan --}}
     <section class="wrap section--features">
         @include('partials.features')
     </section>
 
-    {{-- Favorit --}}
     <section id="favorit" class="wrap">
         <div class="panel panel--yellow">
             <div class="section-head">
@@ -79,17 +75,17 @@
 
             <ul class="card-grid">
                 @foreach ($favorites as $card)
-                    <li class="flavor-card tone-{{ $card['tone'] }}">
-                        <a href="{{ route('products.show', $card['product']->slug) }}" class="flavor-card__photo">
-                            <img src="{{ asset($card['image']) }}" alt="{{ $card['name'] }}" loading="lazy" width="1000" height="1491">
-                            <span class="badge">{{ $card['badge'] }}</span>
+                    <li class="flavor-card tone-{{ $card->tone }}">
+                        <a href="{{ route('products.show', $card->product->slug) }}" class="flavor-card__photo">
+                            <img src="{{ asset($card->image) }}" alt="{{ $card->name }}" loading="lazy" width="1000" height="1491">
+                            <span class="badge">{{ $card->badge }}</span>
                         </a>
                         <div class="flavor-card__body">
-                            <h3><a href="{{ route('products.show', $card['product']->slug) }}">{{ $card['name'] }}</a></h3>
-                            <p>{{ $card['note'] }}</p>
+                            <h3><a href="{{ route('products.show', $card->product->slug) }}">{{ $card->name }}</a></h3>
+                            <p>{{ $card->note }}</p>
                             <div class="flavor-card__foot">
-                                <span class="price"><small>mulai</small> {{ $card['product']->startingPrice() }}</span>
-                                <a href="https://wa.me/6289525773195?text={{ rawurlencode('Halo Divija, saya ingin memesan ' . $card['name'] . '.') }}" class="btn btn--tiny" target="_blank" rel="noopener" aria-label="Pesan {{ $card['name'] }}">
+                                <span class="price"><small>mulai</small> {{ $card->product->startingPrice() }}</span>
+                                <a href="https://wa.me/6289525773195?text={{ rawurlencode('Halo Divija, saya ingin memesan ' . $card->name . '.') }}" class="btn btn--tiny" target="_blank" rel="noopener" aria-label="Pesan {{ $card->name }}">
                                     pesan @include('partials.icon', ['name' => 'plus'])
                                 </a>
                             </div>
@@ -100,7 +96,6 @@
         </div>
     </section>
 
-    {{-- Bahan --}}
     <section class="section">
         <div class="wrap ingredients">
             <h2 class="display ingredients__title">Bahan pilihan.<br>Rasa juara.<span class="swoosh" aria-hidden="true"></span></h2>
@@ -125,7 +120,6 @@
         </div>
     </section>
 
-    {{-- Daftar harga --}}
     <section id="menu" class="wrap">
         <div class="panel panel--cream">
             <div class="section-head section-head--center">
@@ -136,7 +130,6 @@
         </div>
     </section>
 
-    {{-- Banner --}}
     <section class="section">
         <div class="wrap">
             <div class="promo">
@@ -151,7 +144,6 @@
         </div>
     </section>
 
-    {{-- Galeri --}}
     @if ($galleries->isNotEmpty())
         <section class="section section--flush-top">
             <div class="wrap">
@@ -172,7 +164,6 @@
     @endif
 
     <script>
-        // Video landing page: putar satu per satu, tombol next / titik untuk ganti
         (function () {
             const reel = document.querySelector('.showreel');
             if (!reel) return;
@@ -218,7 +209,6 @@
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
         <script>
-            // Animasi scroll beranda: navbar muncul saat scroll, video zoom out lalu tertumpuk kartu hero
             (function () {
                 const header = document.querySelector('.site-header');
                 const reel = document.querySelector('.showreel');
@@ -231,7 +221,6 @@
 
                 gsap.registerPlugin(ScrollTrigger);
 
-                // Navbar: tersembunyi di awal, muncul sekali saat mulai scroll lalu tetap terlihat
                 document.body.classList.add('nav-intro');
                 gsap.set(header, { yPercent: -100 });
                 let navShown = false;
@@ -243,7 +232,6 @@
                 ScrollTrigger.create({ start: 10, onEnter: showNav });
                 if (window.scrollY > 10) showNav();
 
-                // Video ditahan di tempat lalu mengecil, digantikan kotak kuning hero
                 gsap.timeline({
                     scrollTrigger: {
                         trigger: reel,
@@ -259,7 +247,6 @@
                     ease: 'none',
                 });
 
-                // Kotak kuning membesar ke ukuran aslinya saat naik menggantikan video
                 gsap.fromTo(card.querySelector('.hero'), { scale: 0.8, y: 80 }, {
                     scale: 1,
                     y: 0,
