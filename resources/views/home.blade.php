@@ -29,10 +29,10 @@
                     <button type="button" class="showreel__dot {{ $i === 0 ? 'is-active' : '' }}" data-slide="{{ $i }}" aria-label="{{ $slide['name'] }}" aria-selected="{{ $i === 0 ? 'true' : 'false' }}" role="tab"></button>
                 @endforeach
             </div>
-            <button type="button" class="showreel__next" aria-label="Video berikutnya">
-                Next @include('partials.icon', ['name' => 'arrow'])
-            </button>
         </div>
+
+        <button type="button" class="showreel__arrow showreel__arrow--prev" aria-label="Video sebelumnya">@include('partials.icon', ['name' => 'chevron-left'])</button>
+        <button type="button" class="showreel__arrow showreel__arrow--next" aria-label="Video berikutnya">@include('partials.icon', ['name' => 'chevron-right'])</button>
 
         <a href="#hero" class="showreel__scroll">Scroll</a>
     </section>
@@ -196,7 +196,8 @@
             slides.forEach((slide) => {
                 slide.querySelector('video').addEventListener('ended', () => show(current + 1));
             });
-            reel.querySelector('.showreel__next').addEventListener('click', () => show(current + 1));
+            reel.querySelector('.showreel__arrow--next').addEventListener('click', () => show(current + 1));
+            reel.querySelector('.showreel__arrow--prev').addEventListener('click', () => show(current - 1));
             dots.forEach((dot) => dot.addEventListener('click', () => show(Number(dot.dataset.slide))));
 
 
@@ -221,22 +222,11 @@
 
                 gsap.registerPlugin(ScrollTrigger);
 
-                document.body.classList.add('nav-intro');
-                gsap.set(header, { yPercent: -100 });
-                let navShown = false;
-                function showNav() {
-                    if (navShown) return;
-                    navShown = true;
-                    gsap.to(header, { yPercent: 0, duration: 0.6, ease: 'power3.out' });
-                }
-                ScrollTrigger.create({ start: 10, onEnter: showNav });
-                if (window.scrollY > 10) showNav();
-
                 gsap.timeline({
                     scrollTrigger: {
                         trigger: reel,
-                        start: 'top top',
-                        end: 'bottom top',
+                        start: () => 'top ' + header.offsetHeight,
+                        end: () => 'bottom ' + header.offsetHeight,
                         scrub: true,
                         pin: true,
                         pinSpacing: false,

@@ -21,6 +21,18 @@
         @case('cold')
             <path d="M5 4h10l-1.3 16a1 1 0 0 1-1 .9H7.3a1 1 0 0 1-1-.9z"/><path d="M5.6 10h8.8"/><rect x="7.5" y="12.5" width="3" height="3" rx=".6"/><path d="M19 3v7"/><path d="M16 6.5h6"/><path d="M17 4.5l4 4"/><path d="M21 4.5l-4 4"/>
             @break
+        @case('eye')
+            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>
+            @break
+        @case('eye-off')
+            <path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1"/><path d="M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a9.700 9.700 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>
+            @break
+        @case('chevron-left')
+            <path d="M15 5l-7 7 7 7"/>
+            @break
+        @case('chevron-right')
+            <path d="M9 5l7 7-7 7"/>
+            @break
         @case('bean')
             <ellipse cx="9" cy="10" rx="4" ry="5.5" transform="rotate(-25 9 10)"/><ellipse cx="16" cy="15" rx="3.5" ry="5" transform="rotate(30 16 15)"/>
             @break

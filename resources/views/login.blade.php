@@ -16,7 +16,10 @@
                     @error('email') <p class="error">{{ $message }}</p> @enderror
 
                     <label for="password">Password</label>
-                    <input type="password" id="password" name="password" autocomplete="current-password" required>
+                    <div class="password-field">
+                        <input type="password" id="password" name="password" autocomplete="current-password" required>
+                        <button type="button" class="password-toggle" aria-label="Tampilkan password" aria-pressed="false">@include('partials.icon', ['name' => 'eye'])@include('partials.icon', ['name' => 'eye-off'])</button>
+                    </div>
                     @error('password') <p class="error">{{ $message }}</p> @enderror
 
                     <button type="submit" class="btn">Masuk</button>
