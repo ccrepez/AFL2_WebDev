@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Product;
 use App\Models\ProductFlavor;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class FlavorController extends Controller
 {
@@ -30,14 +31,7 @@ class FlavorController extends Controller
 
     public function store(Request $request)
     {
-        $data = $request->validate([
-            'product_id' => 'required|exists:products,id',
-            'name' => 'required|string|max:50',
-        ], [
-            'product_id.required' => 'Pilih produknya dulu.',
-            'name.required' => 'Nama rasa wajib diisi.',
-            'name.max' => 'Nama rasa maksimal 50 karakter.',
-        ]);
+        $data = $this->validateFlavor($request);
 
         ProductFlavor::create($data);
 
@@ -56,14 +50,7 @@ class FlavorController extends Controller
 
     public function update(Request $request, ProductFlavor $flavor)
     {
-        $data = $request->validate([
-            'product_id' => 'required|exists:products,id',
-            'name' => 'required|string|max:50',
-        ], [
-            'product_id.required' => 'Pilih produknya dulu.',
-            'name.required' => 'Nama rasa wajib diisi.',
-            'name.max' => 'Nama rasa maksimal 50 karakter.',
-        ]);
+        $data = $this->validateFlavor($request, $flavor);
 
         $flavor->update($data);
 
@@ -75,5 +62,30 @@ class FlavorController extends Controller
         $flavor->delete();
 
         return redirect('/admin/rasa')->with('success', 'Rasa berhasil dihapus.');
+    }
+
+    private function validateFlavor(Request $request, ?ProductFlavor $flavor = null): array
+    {
+        return $request->validate([
+            'product_id' => ['required', 'integer', 'exists:products,id'],
+            'name' => [
+                'required',
+                'string',
+                'min:2',
+                'max:50',
+                Rule::unique('product_flavors')
+                    ->where('product_id', $request->input('product_id'))
+                    ->ignore($flavor),
+            ],
+        ], [
+            'product_id.required' => 'Pilih produknya dulu.',
+            'product_id.integer' => 'Produk yang dipilih tidak valid.',
+            'product_id.exists' => 'Produk yang dipilih tidak ditemukan.',
+            'name.required' => 'Nama rasa wajib diisi.',
+            'name.string' => 'Nama rasa harus berupa teks.',
+            'name.min' => 'Nama rasa minimal 2 karakter.',
+            'name.max' => 'Nama rasa maksimal 50 karakter.',
+            'name.unique' => 'Rasa ini sudah ada di produk tersebut.',
+        ]);
     }
 }

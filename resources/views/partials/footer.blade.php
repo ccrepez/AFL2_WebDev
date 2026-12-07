@@ -1,15 +1,5 @@
 <footer class="site-footer">
     <div class="wrap">
-        <div class="footer-cta">
-            <div>
-                <p class="eyebrow">Siap pesan?</p>
-                <h2 class="display">Chat kami, botolnya kami siapkan</h2>
-            </div>
-            <a href="https://wa.me/6289525773195?text=Halo%20Divija%2C%20saya%20ingin%20memesan%20produk%20Anda." class="btn" target="_blank" rel="noopener">
-                Pesan via WhatsApp @include('partials.icon', ['name' => 'arrow'])
-            </a>
-        </div>
-
         <div class="site-footer__inner">
             <div class="footer-brand">
                 <a href="{{ route('home') }}" class="footer-logo" aria-label="Logo Divija, kembali ke beranda">

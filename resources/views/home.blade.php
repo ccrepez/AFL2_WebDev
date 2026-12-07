@@ -94,9 +94,6 @@
                             <p>{{ $card['note'] }}</p>
                             <div class="flavor-card__foot">
                                 <span class="price"><small>mulai</small> {{ $product->startingPrice() }}</span>
-                                <a href="https://wa.me/6289525773195?text={{ rawurlencode('Halo Divija, saya ingin memesan ' . $card['name'] . '.') }}" class="btn btn--tiny" target="_blank" rel="noopener" aria-label="Pesan {{ $card['name'] }}">
-                                    pesan @include('partials.icon', ['name' => 'plus'])
-                                </a>
                             </div>
                         </div>
                     </li>

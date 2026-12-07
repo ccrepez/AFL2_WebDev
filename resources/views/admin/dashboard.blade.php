@@ -24,11 +24,6 @@
                     <a href="{{ route('galleries.index') }}" class="btn btn--small">Kelola Galeri @include('partials.icon', ['name' => 'arrow'])</a>
                 </li>
             </ul>
-
-            <form action="/logout" method="POST" class="logout-form">
-                @csrf
-                <button type="submit" class="btn btn--ghost btn--small">Logout</button>
-            </form>
         </div>
     </section>
 @endsection

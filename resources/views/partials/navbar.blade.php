@@ -20,24 +20,24 @@
             @endif
         </nav>
 
-        <div class="header-account">
-            @auth
-                <span class="account-chip" title="{{ auth()->user()->name }}">
-                    <span class="account-chip__avatar" aria-hidden="true">{{ Str::upper(Str::substr(auth()->user()->name, 0, 1)) }}</span>
-                    <span class="account-chip__name">{{ auth()->user()->name }}</span>
-                </span>
-                <form action="{{ route('logout') }}" method="POST">
-                    @csrf
-                    <button type="submit" class="btn btn--ghost btn--small">Keluar</button>
-                </form>
-            @else
-                <a href="{{ route('login') }}" class="btn btn--ghost btn--small {{ request()->routeIs('login', 'register') ? 'is-current' : '' }}">Masuk</a>
-            @endauth
-        </div>
-
         <a href="https://wa.me/6289525773195?text=Halo%20Divija%2C%20saya%20ingin%20memesan%20produk%20Anda." class="btn btn--small header-cta" target="_blank" rel="noopener" aria-label="Pesan via WhatsApp">
             @include('partials.icon', ['name' => 'chat'])
             <span>Pesan</span>
         </a>
+
+        <div class="header-account">
+            @auth
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+                    <button type="submit" class="btn btn--ghost btn--small">Keluar</button>
+                </form>
+                <span class="account-chip" title="{{ auth()->user()->name }}">
+                    <span class="account-chip__avatar" aria-hidden="true">{{ Str::upper(Str::substr(auth()->user()->name, 0, 1)) }}</span>
+                    <span class="account-chip__name">{{ auth()->user()->name }}</span>
+                </span>
+            @else
+                <a href="{{ route('login') }}" class="btn btn--ghost btn--small {{ request()->routeIs('login', 'register') ? 'is-current' : '' }}">Masuk</a>
+            @endauth
+        </div>
     </div>
 </header>

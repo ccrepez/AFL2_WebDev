@@ -8,7 +8,7 @@
                 <h1 class="display">Masuk</h1>
                 <p class="lead">Masuk ke akun Divija kamu.</p>
 
-                <form action="{{ route('login') }}" method="POST" class="form">
+                <form action="{{ route('login') }}" method="POST" class="form" data-login-form>
                     @csrf
 
                     <label for="email">Email</label>
@@ -29,4 +29,26 @@
             </div>
         </div>
     </section>
+
+    <div class="login-loading" role="status" hidden>
+        <span class="login-loading__spinner" aria-hidden="true"></span>
+        <p>Sedang masuk...</p>
+    </div>
 @endsection
+
+@push('scripts')
+    <script>
+        (function () {
+            const form = document.querySelector('[data-login-form]');
+            const loading = document.querySelector('.login-loading');
+
+            form.addEventListener('submit', (event) => {
+                event.preventDefault();
+                loading.hidden = false;
+                setTimeout(() => form.submit(), 900);
+            });
+
+            window.addEventListener('pageshow', () => loading.hidden = true);
+        })();
+    </script>
+@endpush

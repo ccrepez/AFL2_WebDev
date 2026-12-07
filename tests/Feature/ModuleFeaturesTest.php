@@ -38,6 +38,9 @@ class ModuleFeaturesTest extends TestCase
         $this->post('/admin/rasa', ['product_id' => $product->id, 'name' => 'Pandan']);
         $flavor = ProductFlavor::where('name', 'Pandan')->firstOrFail();
 
+        $this->post('/admin/rasa', ['product_id' => $product->id, 'name' => 'Pandan'])->assertSessionHasErrors('name');
+        $this->post('/admin/rasa', ['product_id' => 999, 'name' => 'Matcha'])->assertSessionHasErrors('product_id');
+
         $this->put("/admin/rasa/{$flavor->id}", ['product_id' => $product->id, 'name' => 'Taro']);
         $this->assertDatabaseHas('product_flavors', ['id' => $flavor->id, 'name' => 'Taro']);
 

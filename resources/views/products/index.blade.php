@@ -41,17 +41,12 @@
                             </ul>
 
                             <div class="product-card__actions">
-                                <a href="{{ route('products.show', $product->slug) }}" class="btn btn--small btn--light">Detail</a>
-                                <a href="https://wa.me/6289525773195?text={{ rawurlencode('Halo Divija, saya ingin memesan ' . $product->name . '.') }}" class="btn btn--small" target="_blank" rel="noopener">Pesan @include('partials.icon', ['name' => 'arrow'])</a>
+                                <a href="{{ route('products.show', $product->slug) }}" class="btn btn--small">Detail @include('partials.icon', ['name' => 'arrow'])</a>
                             </div>
                         </div>
                     </li>
                 @endforeach
             </ul>
         </div>
-    </section>
-
-    <section class="wrap section--features">
-        @include('partials.features')
     </section>
 @endsection
