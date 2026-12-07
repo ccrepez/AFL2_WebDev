@@ -377,7 +377,7 @@ label:focus-visible {
 }
 .flavor-card:hover { transform: translateY(-6px) rotate(-0.5deg); }
 .flavor-card__photo { position: relative; display: block; background: var(--tint); }
-.flavor-card__photo img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.flavor-card__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 .flavor-card__body { display: flex; flex: 1; flex-direction: column; padding: 14px 16px 16px; }
 .flavor-card h3 a { text-decoration: none; }
 .flavor-card p { margin: 4px 0 14px; font-size: 0.92rem; color: var(--ink-soft); line-height: 1.35; }
@@ -437,7 +437,7 @@ label:focus-visible {
     background: var(--white);
 }
 .menu-row__photo { display: block; border-radius: 16px; overflow: hidden; background: var(--tint); }
-.menu-row__photo img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.menu-row__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 .menu-row__name h3 { font-family: var(--display); font-weight: 400; font-size: 1.7rem; text-transform: uppercase; }
 .menu-row__name h3 a { text-decoration: none; }
 .menu-row__name h3 a:hover { color: var(--deep); }
@@ -534,7 +534,7 @@ label:focus-visible {
     gap: 24px;
 }
 .product-card { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius); background: var(--tint); }
-.product-card__photo img { width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform 0.3s ease; }
+.product-card__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform 0.3s ease; }
 .product-card__photo { overflow: hidden; }
 .product-card__photo:hover img { transform: scale(1.04); }
 .product-card__body { display: flex; flex: 1; flex-direction: column; padding: 22px 24px 24px; }
@@ -606,7 +606,7 @@ label:focus-visible {
     transition: transform 0.2s ease;
 }
 .other-list a:hover { transform: translateY(-3px); }
-.other-list img { width: 84px; height: 84px; border-radius: 16px; object-fit: cover; background: var(--tint); }
+.other-list img { width: 84px; height: 105px; border-radius: 16px; object-fit: cover; background: var(--tint); }
 .other-list__name { display: block; font-family: var(--display); font-size: 1.4rem; text-transform: uppercase; line-height: 1; }
 .other-list__tagline { display: block; color: var(--ink-soft); font-size: 0.92rem; }
 .other-list__price { display: block; margin-top: 4px; font-weight: 800; color: var(--deep); }
@@ -811,7 +811,7 @@ label:focus-visible {
     .hero__visual img { max-height: 340px; }
     .sticker { width: 88px; font-size: 0.9rem; }
 
-    .promo__photo { aspect-ratio: 4 / 3; }
+    .promo__photo { aspect-ratio: 4 / 5; }
     .poster img { max-width: 320px; margin: 0 auto; }
 
     .menu-row { grid-template-columns: 72px minmax(0, 1fr); padding: 14px; gap: 14px; }

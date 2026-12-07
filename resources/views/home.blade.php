@@ -42,7 +42,7 @@
                 @foreach ($favorites as $card)
                     <li class="flavor-card tone-{{ $card['tone'] }}">
                         <a href="{{ route('products.show', $card['product']->slug) }}" class="flavor-card__photo">
-                            <img src="{{ asset($card['image']) }}" alt="{{ $card['name'] }}" loading="lazy" width="900" height="900">
+                            <img src="{{ asset($card['image']) }}" alt="{{ $card['name'] }}" loading="lazy" width="1000" height="1491">
                             <span class="badge">{{ $card['badge'] }}</span>
                         </a>
                         <div class="flavor-card__body">
@@ -101,7 +101,7 @@
     <section class="section">
         <div class="wrap">
             <div class="promo">
-                <img src="{{ asset('images/catalog/banner-strawberry.jpg') }}" alt="Soya Milk Strawberry tiga ukuran" class="promo__photo" loading="lazy" width="900" height="900">
+                <img src="{{ asset('images/catalog/banner-strawberry.jpg') }}" alt="Soya Milk Strawberry tiga ukuran" class="promo__photo" loading="lazy" width="1000" height="1491">
                 <div class="promo__text">
                     <p class="eyebrow">Rasa favorit</p>
                     <h2 class="display">Pink, creamy,<br>bikin segar!</h2>

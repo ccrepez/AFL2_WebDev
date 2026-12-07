@@ -5,7 +5,7 @@
     <section class="section section--tight-top">
         <div class="wrap product tone-{{ $product->accent }}">
             <figure class="product__photo">
-                <img src="{{ asset($product->image) }}" alt="Produk {{ $product->name }}" width="900" height="900">
+                <img src="{{ asset($product->image) }}" alt="Produk {{ $product->name }}" width="1000" height="1491">
                 <span class="sticker">Homemade</span>
             </figure>
 

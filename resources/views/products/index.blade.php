@@ -16,7 +16,7 @@
                 @foreach ($products as $product)
                     <li class="product-card tone-{{ $product->accent }}">
                         <a href="{{ route('products.show', $product->slug) }}" class="product-card__photo">
-                            <img src="{{ asset($product->image) }}" alt="Produk {{ $product->name }}" loading="lazy" width="900" height="900">
+                            <img src="{{ asset($product->image) }}" alt="Produk {{ $product->name }}" loading="lazy" width="1000" height="1491">
                         </a>
 
                         <div class="product-card__body">
