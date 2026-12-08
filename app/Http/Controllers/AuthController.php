@@ -3,13 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
-    public function login(Request $request): RedirectResponse
+    public function login(Request $request)
     {
         $credentials = $request->validate([
             'email' => 'required|email',
@@ -23,9 +22,11 @@ class AuthController extends Controller
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
-            $home = $request->user()->is_admin ? route('admin.dashboard') : route('home');
+            if ($request->user()->is_admin) {
+                return redirect()->intended(route('admin.dashboard'));
+            }
 
-            return redirect()->intended($home);
+            return redirect()->intended(route('home'));
         }
 
         return back()->withErrors([
@@ -33,7 +34,7 @@ class AuthController extends Controller
         ])->onlyInput('email');
     }
 
-    public function register(Request $request): RedirectResponse
+    public function register(Request $request)
     {
         $data = $request->validate([
             'name' => 'required|string|max:100',
@@ -57,7 +58,7 @@ class AuthController extends Controller
         return redirect()->route('home');
     }
 
-    public function logout(Request $request): RedirectResponse
+    public function logout(Request $request)
     {
         Auth::logout();
         $request->session()->invalidate();

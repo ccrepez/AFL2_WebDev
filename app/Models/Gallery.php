@@ -2,18 +2,20 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 
 class Gallery extends Model
 {
     protected $fillable = ['product_id', 'title', 'category', 'image'];
 
-    protected function imageUrl(): Attribute
+    public function imageUrl()
     {
-        return Attribute::get(fn (): string => str_starts_with($this->image, 'images/')
-            ? asset($this->image)
-            : asset('storage/'.$this->image));
+        // Foto bawaan ada di folder public/images, foto upload ada di storage
+        if (str_starts_with($this->image, 'images/')) {
+            return asset($this->image);
+        }
+
+        return asset('storage/'.$this->image);
     }
 
     public function product()

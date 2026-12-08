@@ -32,7 +32,7 @@
 
                 @if ($gallery->exists)
                     <label>Gambar Saat Ini</label>
-                    <img src="{{ $gallery->image_url }}" alt="{{ $gallery->title }}" width="150" class="admin-thumb">
+                    <img src="{{ $gallery->imageUrl() }}" alt="{{ $gallery->title }}" width="150" class="admin-thumb">
                 @endif
 
                 <label for="image">{{ $gallery->exists ? 'Gambar Baru' : 'Gambar' }}</label>

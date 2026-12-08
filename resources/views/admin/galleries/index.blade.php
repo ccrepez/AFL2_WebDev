@@ -31,7 +31,7 @@
                         <tr>
                             <td>
                                 @if ($gallery->image)
-                                    <img src="{{ $gallery->image_url }}" alt="{{ $gallery->title }}" width="70" class="admin-thumb">
+                                    <img src="{{ $gallery->imageUrl() }}" alt="{{ $gallery->title }}" width="70" class="admin-thumb">
                                 @endif
                             </td>
                             <td>{{ $gallery->title }}</td>

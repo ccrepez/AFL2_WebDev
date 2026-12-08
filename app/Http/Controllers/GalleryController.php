@@ -39,12 +39,27 @@ class GalleryController extends Controller
 
     public function create()
     {
-        return $this->form(new Gallery);
+        return view('admin.galleries.form', [
+            'gallery' => new Gallery,
+            'products' => Product::orderBy('sort_order')->get(),
+        ]);
     }
 
     public function store(Request $request)
     {
-        $data = $this->validatePhoto($request, true);
+        $data = $request->validate([
+            'product_id' => 'required|exists:products,id',
+            'title' => 'required|string|max:255',
+            'image' => 'required|image|max:2048',
+        ], [
+            'product_id.required' => 'Pilih produk terkait.',
+            'product_id.exists' => 'Produk yang dipilih tidak ditemukan.',
+            'title.required' => 'Judul foto wajib diisi.',
+            'title.max' => 'Judul foto maksimal 255 karakter.',
+            'image.required' => 'Pilih gambar yang akan diunggah.',
+            'image.image' => 'File harus berupa gambar.',
+            'image.max' => 'Ukuran gambar maksimal 2 MB.',
+        ]);
 
         $data['category'] = 'produk';
         $data['image'] = $request->file('image')->store('galleries', 'public');
@@ -56,12 +71,26 @@ class GalleryController extends Controller
 
     public function edit(Gallery $gallery)
     {
-        return $this->form($gallery);
+        return view('admin.galleries.form', [
+            'gallery' => $gallery,
+            'products' => Product::orderBy('sort_order')->get(),
+        ]);
     }
 
     public function update(Request $request, Gallery $gallery)
     {
-        $data = $this->validatePhoto($request, false);
+        $data = $request->validate([
+            'product_id' => 'required|exists:products,id',
+            'title' => 'required|string|max:255',
+            'image' => 'nullable|image|max:2048',
+        ], [
+            'product_id.required' => 'Pilih produk terkait.',
+            'product_id.exists' => 'Produk yang dipilih tidak ditemukan.',
+            'title.required' => 'Judul foto wajib diisi.',
+            'title.max' => 'Judul foto maksimal 255 karakter.',
+            'image.image' => 'File harus berupa gambar.',
+            'image.max' => 'Ukuran gambar maksimal 2 MB.',
+        ]);
 
         if ($request->hasFile('image')) {
             $data['image'] = $request->file('image')->store('galleries', 'public');
@@ -86,30 +115,5 @@ class GalleryController extends Controller
         $gallery->delete();
 
         return redirect('/admin/galeri')->with('success', 'Foto berhasil dihapus.');
-    }
-
-    private function validatePhoto(Request $request, bool $imageRequired): array
-    {
-        return $request->validate([
-            'product_id' => 'required|exists:products,id',
-            'title' => 'required|string|max:255',
-            'image' => ($imageRequired ? 'required' : 'nullable').'|image|max:2048',
-        ], [
-            'product_id.required' => 'Pilih produk terkait.',
-            'product_id.exists' => 'Produk yang dipilih tidak ditemukan.',
-            'title.required' => 'Judul foto wajib diisi.',
-            'title.max' => 'Judul foto maksimal 255 karakter.',
-            'image.required' => 'Pilih gambar yang akan diunggah.',
-            'image.image' => 'File harus berupa gambar.',
-            'image.max' => 'Ukuran gambar maksimal 2 MB.',
-        ]);
-    }
-
-    private function form(Gallery $gallery)
-    {
-        return view('admin.galleries.form', [
-            'gallery' => $gallery,
-            'products' => Product::orderBy('sort_order')->get(),
-        ]);
     }
 }

@@ -162,7 +162,7 @@
                 </div>
                 <div class="photo-strip">
                     @foreach ($galleries as $photo)
-                        <img src="{{ $photo->image_url }}" alt="{{ $photo->title }}" loading="lazy">
+                        <img src="{{ $photo->imageUrl() }}" alt="{{ $photo->title }}" loading="lazy">
                     @endforeach
                 </div>
             </div>
