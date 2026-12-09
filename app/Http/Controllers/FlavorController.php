@@ -42,7 +42,6 @@ class FlavorController extends Controller
             'name.max' => 'Nama rasa maksimal 50 karakter.',
         ]);
 
-        // Cek apakah rasa ini sudah ada di produk yang sama
         $sudahAda = ProductFlavor::where('product_id', $data['product_id'])
             ->where('name', $data['name'])
             ->exists();
@@ -79,7 +78,6 @@ class FlavorController extends Controller
             'name.max' => 'Nama rasa maksimal 50 karakter.',
         ]);
 
-        // Cek apakah rasa ini sudah ada di produk yang sama (selain rasa yang sedang diedit)
         $sudahAda = ProductFlavor::where('product_id', $data['product_id'])
             ->where('name', $data['name'])
             ->where('id', '!=', $flavor->id)
