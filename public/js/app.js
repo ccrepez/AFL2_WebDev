@@ -14,8 +14,7 @@ document.querySelectorAll('.password-toggle').forEach((button) => {
     button.addEventListener('click', () => {
         const isShown = input.type === 'text';
         input.type = isShown ? 'password' : 'text';
-        button.setAttribute('aria-pressed', String(!isShown));
-        button.setAttribute('aria-label', isShown ? 'Tampilkan password' : 'Sembunyikan password');
+        button.classList.toggle('is-shown', !isShown);
     });
 });
 

@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Product extends Model
 {
-    protected $fillable = ['name', 'slug', 'tagline', 'description', 'image', 'accent', 'sort_order'];
+    protected $fillable = ['name', 'slug', 'tagline', 'description', 'image', 'accent', 'sort_order', 'video', 'video_note'];
 
     public function sizes()
     {

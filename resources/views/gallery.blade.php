@@ -14,7 +14,7 @@
         <div class="wrap">
             <form action="{{ route('gallery') }}" method="GET" class="search-form" role="search">
                 @include('partials.icon', ['name' => 'search'])
-                <input type="text" name="search" value="{{ $search }}" placeholder="Cari foto, contoh: strawberry" aria-label="Cari foto">
+                <input type="text" name="search" value="{{ $search }}" placeholder="Cari foto, contoh: strawberry">
                 <button type="submit" class="btn btn--small">Cari</button>
             </form>
 

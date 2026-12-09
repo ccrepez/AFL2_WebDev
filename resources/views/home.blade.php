@@ -2,18 +2,12 @@
 @section('body_class', 'is-home')
 
 @section('content')
-    @php
-        $slides = [
-            ['video' => 'soya-original', 'slug' => 'soya-milk', 'name' => 'Soya Milk Original', 'note' => 'Gurih, lembut, rasa kedelai asli', 'tone' => 'cream'],
-            ['video' => 'soya-strawberry', 'slug' => 'soya-milk', 'name' => 'Soya Milk Strawberry', 'note' => 'Manis segar dengan aroma stroberi', 'tone' => 'pink'],
-            ['video' => 'aluna', 'slug' => 'aluna', 'name' => 'Aluna', 'note' => 'Sari kacang hijau dan almond', 'tone' => 'olive'],
-        ];
-    @endphp
-    <section class="showreel" aria-roledescription="carousel" aria-label="Video produk Divija">
+    @if (count($slides) > 0)
+    <section class="showreel">
         @foreach ($slides as $i => $slide)
-            <div class="showreel__slide tone-{{ $slide['tone'] }} {{ $i === 0 ? 'is-active' : '' }}" aria-roledescription="slide" aria-label="{{ $i + 1 }} dari {{ count($slides) }}: {{ $slide['name'] }}" @if ($i !== 0) hidden @endif>
-                <video class="showreel__video" muted playsinline preload="{{ $i === 0 ? 'auto' : 'none' }}" poster="{{ asset('videos/' . $slide['video'] . '.jpg') }}" @if ($i === 0) autoplay @endif>
-                    <source src="{{ asset('videos/' . $slide['video'] . '.mp4') }}" type="video/mp4">
+            <div class="showreel__slide tone-{{ $slide['tone'] }} {{ $i === 0 ? 'is-active' : '' }}" @if ($i !== 0) hidden @endif>
+                <video class="showreel__video" muted playsinline preload="{{ $i === 0 ? 'auto' : 'none' }}" poster="{{ asset(str_replace('.mp4', '.jpg', $slide['video'])) }}" @if ($i === 0) autoplay @endif>
+                    <source src="{{ asset($slide['video']) }}" type="video/mp4">
                 </video>
                 <div class="wrap showreel__caption">
                     <h2 class="display">{{ $slide['name'] }}</h2>
@@ -24,36 +18,38 @@
         @endforeach
 
         <div class="wrap showreel__controls">
-            <div class="showreel__dots" role="tablist" aria-label="Pilih video">
+            <div class="showreel__dots" role="tablist">
                 @foreach ($slides as $i => $slide)
-                    <button type="button" class="showreel__dot {{ $i === 0 ? 'is-active' : '' }}" data-slide="{{ $i }}" aria-label="{{ $slide['name'] }}" aria-selected="{{ $i === 0 ? 'true' : 'false' }}" role="tab"></button>
+                    <button type="button" class="showreel__dot {{ $i === 0 ? 'is-active' : '' }}" data-slide="{{ $i }}" role="tab"></button>
                 @endforeach
             </div>
         </div>
 
-        <button type="button" class="showreel__arrow showreel__arrow--prev" aria-label="Video sebelumnya">@include('partials.icon', ['name' => 'chevron-left'])</button>
-        <button type="button" class="showreel__arrow showreel__arrow--next" aria-label="Video berikutnya">@include('partials.icon', ['name' => 'chevron-right'])</button>
+        <button type="button" class="showreel__arrow showreel__arrow--prev">@include('partials.icon', ['name' => 'chevron-left'])</button>
+        <button type="button" class="showreel__arrow showreel__arrow--next">@include('partials.icon', ['name' => 'chevron-right'])</button>
 
         <a href="#hero" class="showreel__scroll">Scroll</a>
     </section>
+    @endif
 
     <section id="hero" class="stack-card">
         <div class="wrap">
-        <div class="hero">
+        <div class="hero hero--home">
             <div class="hero__text">
                 <p class="eyebrow">Minuman rumahan. Segar setiap hari.</p>
                 <h1 class="display hero__title">Minum sehat,</h1>
                 <p class="hero__script">hari makin ceria</p>
                 <p class="lead">Susu kedelai, sari kacang hijau almond, dan jelly milk yang diolah sendiri dari bahan pilihan. Tanpa pengawet, pakai gula asli, dikemas higienis dalam botol.</p>
-                <div class="actions">
-                    <a href="#favorit" class="btn">Lihat menu @include('partials.icon', ['name' => 'arrow'])</a>
-                    <a href="https://wa.me/6289525773195?text=Halo%20Divija%2C%20saya%20ingin%20memesan%20produk%20Anda." class="btn btn--light" target="_blank" rel="noopener">Pesan via WhatsApp</a>
-                </div>
             </div>
 
             <div class="hero__visual hero__visual--photo">
                 <img src="{{ asset('images/catalog/soya-milk.jpg') }}" alt="Soya Milk dalam tiga ukuran botol" width="1000" height="1491">
                 <span class="sticker sticker--hero">Tanpa<br>pengawet!</span>
+            </div>
+
+            <div class="actions hero__actions">
+                <a href="#favorit" class="btn">Lihat menu @include('partials.icon', ['name' => 'arrow'])</a>
+                <a href="https://wa.me/6289525773195?text=Halo%20Divija%2C%20saya%20ingin%20memesan%20produk%20Anda." class="btn btn--light" target="_blank" rel="noopener">Pesan via WhatsApp</a>
             </div>
         </div>
         </div>
@@ -104,7 +100,7 @@
 
     <section class="section">
         <div class="wrap ingredients">
-            <h2 class="display ingredients__title">Bahan pilihan.<br>Rasa juara.<span class="swoosh" aria-hidden="true"></span></h2>
+            <h2 class="display ingredients__title">Bahan pilihan.<br>Rasa juara.<span class="swoosh"></span></h2>
 
             <ul class="ingredients__list">
                 <li>

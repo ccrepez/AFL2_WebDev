@@ -2,13 +2,13 @@
     <div class="wrap">
         <div class="site-footer__inner">
             <div class="footer-brand">
-                <a href="{{ route('home') }}" class="footer-logo" aria-label="Logo Divija, kembali ke beranda">
+                <a href="{{ route('home') }}" class="footer-logo">
                     <img src="{{ asset('images/brand/logo-divija-light.png') }}" alt="Divija">
                 </a>
                 <p class="script">Homemade for you</p>
             </div>
 
-            <nav class="footer-nav" aria-label="Navigasi footer">
+            <nav class="footer-nav">
                 <a href="{{ route('products.index') }}">Menu</a>
                 <a href="{{ route('gallery') }}">Galeri</a>
                 <a href="{{ route('contact') }}">Cara Pesan</a>

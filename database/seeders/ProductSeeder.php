@@ -27,6 +27,8 @@ class ProductSeeder extends Seeder
             'image' => 'images/catalog/aluna.jpg',
             'accent' => 'olive',
             'sort_order' => 2,
+            'video' => 'videos/aluna.mp4',
+            'video_note' => 'Sari kacang hijau dan almond',
         ]);
 
         Product::create([

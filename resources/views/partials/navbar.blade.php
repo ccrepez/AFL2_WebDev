@@ -1,15 +1,15 @@
 <header class="site-header">
     <div class="wrap site-header__inner">
-        <a href="{{ route('home') }}" class="brand-logo" aria-label="Logo Divija, kembali ke beranda">
+        <a href="{{ route('home') }}" class="brand-logo">
             <img src="{{ asset('images/brand/logo-divija.png') }}" alt="Divija">
         </a>
 
         <input type="checkbox" id="nav-toggle" class="nav-toggle">
-        <label for="nav-toggle" class="nav-burger" aria-label="Buka menu">
+        <label for="nav-toggle" class="nav-burger">
             <span></span><span></span><span></span>
         </label>
 
-        <nav class="site-nav" aria-label="Navigasi utama">
+        <nav class="site-nav">
             <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'is-active' : '' }}">Beranda</a>
             <a href="{{ route('products.index') }}" class="{{ request()->routeIs('products.*') ? 'is-active' : '' }}">Menu</a>
             <a href="{{ route('gallery') }}" class="{{ request()->routeIs('gallery') ? 'is-active' : '' }}">Galeri</a>
@@ -22,7 +22,7 @@
             @endauth
         </nav>
 
-        <a href="https://wa.me/6289525773195?text=Halo%20Divija%2C%20saya%20ingin%20memesan%20produk%20Anda." class="btn btn--small header-cta" target="_blank" rel="noopener" aria-label="Pesan via WhatsApp">
+        <a href="https://wa.me/6289525773195?text=Halo%20Divija%2C%20saya%20ingin%20memesan%20produk%20Anda." class="btn btn--small header-cta" target="_blank" rel="noopener">
             @include('partials.icon', ['name' => 'chat'])
             <span>Pesan</span>
         </a>
@@ -31,7 +31,7 @@
             @auth
                 <details class="account-menu">
                     <summary class="account-chip" title="{{ auth()->user()->name }}">
-                        <span class="account-chip__avatar" aria-hidden="true">{{ Str::upper(Str::substr(auth()->user()->name, 0, 1)) }}</span>
+                        <span class="account-chip__avatar">{{ Str::upper(Str::substr(auth()->user()->name, 0, 1)) }}</span>
                         <span class="account-chip__name">{{ auth()->user()->name }}</span>
                     </summary>
                     <div class="account-menu__panel">

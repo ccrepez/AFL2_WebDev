@@ -471,6 +471,11 @@ label:focus-visible {
 }
 .hero .lead { color: var(--ink); max-width: 30em; }
 
+.hero--home { grid-template-areas: "text visual" "actions visual"; }
+.hero--home .hero__text { grid-area: text; align-self: end; }
+.hero--home .hero__visual { grid-area: visual; }
+.hero--home .hero__actions { grid-area: actions; align-self: start; position: relative; z-index: 1; margin-top: 0; }
+
 .hero__visual { position: relative; z-index: 1; }
 .hero__visual img {
     width: 100%;
@@ -848,6 +853,8 @@ label:focus-visible {
 .form label { font-weight: 700; margin-top: 8px; }
 .form input,
 .form select {
+    width: 100%;
+    min-width: 0;
     font: inherit;
     padding: 0.65rem 1rem;
     border: 2px solid var(--line);
@@ -886,8 +893,8 @@ label:focus-visible {
 .password-toggle:focus-visible { outline: 3px solid var(--yellow); outline-offset: 1px; }
 .password-toggle .icon { width: 22px; height: 22px; font-size: 22px; }
 .password-toggle .icon + .icon,
-.password-toggle[aria-pressed="true"] .icon:first-child { display: none; }
-.password-toggle[aria-pressed="true"] .icon + .icon { display: block; }
+.password-toggle.is-shown .icon:first-child { display: none; }
+.password-toggle.is-shown .icon + .icon { display: block; }
 .form small { color: var(--ink-soft); }
 .error { margin: 0; color: #B3261E; font-size: 0.95rem; }
 
@@ -993,6 +1000,7 @@ label:focus-visible {
     .contact-card { grid-template-columns: 1fr; }
 
     .hero { text-align: left; }
+    .hero--home { grid-template-areas: "text" "visual" "actions"; }
     .hero__visual img { max-height: 340px; }
     .hero__visual--photo img { max-height: 420px; }
     .showreel { height: 78svh; min-height: 480px; }
@@ -1015,6 +1023,36 @@ label:focus-visible {
     .ingredients__list h3 { margin: 0 0 2px; }
 
     .section-head { align-items: flex-start; }
+
+    .admin-table,
+    .admin-table tbody,
+    .admin-table tr,
+    .admin-table td { display: block; width: 100%; }
+    .admin-table { overflow: visible; border-radius: 0; background: none; box-shadow: none; }
+    .admin-table thead { display: none; }
+    .admin-table tr {
+        margin-bottom: 14px;
+        padding: 14px 16px;
+        border-radius: 18px;
+        background: var(--white);
+        box-shadow: var(--shadow);
+    }
+    .admin-table tr:has(.admin-table__photo) { display: grid; grid-template-columns: 70px minmax(0, 1fr); column-gap: 14px; }
+    .admin-table__photo { grid-row: span 2; }
+    .admin-table td { padding: 4px 0; border-bottom: 0; }
+    .admin-table td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        color: var(--ink-soft);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+    .admin-table td.admin-table__actions { grid-column: 1 / -1; display: flex; gap: 8px; padding-top: 10px; white-space: normal; }
+    .admin-table__actions > a,
+    .admin-table__actions > form { flex: 1; margin: 0; }
+    .admin-table__actions .btn { width: 100%; justify-content: center; }
 }
 
 @media (max-width: 520px) {
@@ -1044,8 +1082,7 @@ label:focus-visible {
     .contact-card dl { grid-template-columns: 1fr; }
     .site-footer__inner { grid-template-columns: 1fr; }
     .actions .btn { flex: 1 1 100%; }
-    .admin-table { display: block; overflow-x: auto; }
-    .form--card { grid-template-columns: 1fr; }
+    .form--card { grid-template-columns: minmax(0, 1fr); }
     .form--card > label,
     .form--card > :not(label) { grid-column: 1; }
     .form--card > label { margin-top: 8px; padding-top: 0; }

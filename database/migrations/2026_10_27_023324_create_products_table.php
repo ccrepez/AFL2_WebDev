@@ -17,6 +17,8 @@ return new class extends Migration
             $table->string('image');
             $table->string('accent')->default('cocoa');
             $table->integer('sort_order')->default(0);
+            $table->string('video')->nullable();
+            $table->string('video_note')->nullable();
             $table->timestamps();
         });
     }

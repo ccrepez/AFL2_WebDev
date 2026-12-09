@@ -18,7 +18,7 @@
                     <label for="password">Password</label>
                     <div class="password-field">
                         <input type="password" id="password" name="password" autocomplete="current-password" required>
-                        <button type="button" class="password-toggle" aria-label="Tampilkan password" aria-pressed="false">@include('partials.icon', ['name' => 'eye'])@include('partials.icon', ['name' => 'eye-off'])</button>
+                        <button type="button" class="password-toggle">@include('partials.icon', ['name' => 'eye'])@include('partials.icon', ['name' => 'eye-off'])</button>
                     </div>
                     @error('password') <p class="error">{{ $message }}</p> @enderror
 
@@ -31,7 +31,7 @@
     </section>
 
     <div class="login-loading" role="status" hidden>
-        <span class="login-loading__spinner" aria-hidden="true"></span>
+        <span class="login-loading__spinner"></span>
         <p>Sedang masuk...</p>
     </div>
 @endsection

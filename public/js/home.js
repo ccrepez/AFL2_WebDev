@@ -13,7 +13,6 @@
         slides[current].classList.remove('is-active');
         slides[current].hidden = true;
         dots[current].classList.remove('is-active');
-        dots[current].setAttribute('aria-selected', 'false');
 
         current = (index + slides.length) % slides.length;
 
@@ -22,7 +21,6 @@
         slide.hidden = false;
         slide.classList.add('is-active');
         dots[current].classList.add('is-active');
-        dots[current].setAttribute('aria-selected', 'true');
         video.currentTime = 0;
         if (!reduceMotion) video.play().catch(() => {});
     }
@@ -45,7 +43,7 @@
     const card = document.querySelector('.stack-card');
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (!window.gsap || !window.ScrollTrigger || reduceMotion) {
+    if (!reel || !window.gsap || !window.ScrollTrigger || reduceMotion) {
         return;
     }
 

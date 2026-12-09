@@ -12,6 +12,8 @@ return new class extends Migration
             $table->id();
             $table->foreignId('product_id')->constrained();
             $table->string('name');
+            $table->string('video')->nullable();
+            $table->string('video_note')->nullable();
             $table->timestamps();
         });
     }

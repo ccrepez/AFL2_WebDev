@@ -28,8 +28,8 @@
                 <tbody>
                     @foreach ($flavors as $flavor)
                         <tr>
-                            <td>{{ $flavor->product->name }}</td>
-                            <td>{{ $flavor->name }}</td>
+                            <td data-label="Produk">{{ $flavor->product->name }}</td>
+                            <td data-label="Rasa">{{ $flavor->name }}</td>
                             <td class="admin-table__actions">
                                 <a href="{{ route('flavors.edit', $flavor) }}" class="btn btn--small btn--ghost">Edit</a>
 

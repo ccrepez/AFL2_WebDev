@@ -22,7 +22,7 @@
                     <label for="password">Password</label>
                     <div class="password-field">
                         <input type="password" id="password" name="password" autocomplete="new-password" required>
-                        <button type="button" class="password-toggle" aria-label="Tampilkan password" aria-pressed="false">@include('partials.icon', ['name' => 'eye'])@include('partials.icon', ['name' => 'eye-off'])</button>
+                        <button type="button" class="password-toggle">@include('partials.icon', ['name' => 'eye'])@include('partials.icon', ['name' => 'eye-off'])</button>
                     </div>
                     <small>Minimal 8 karakter.</small>
                     @error('password') <p class="error">{{ $message }}</p> @enderror
@@ -30,7 +30,7 @@
                     <label for="password_confirmation">Ulangi password</label>
                     <div class="password-field">
                         <input type="password" id="password_confirmation" name="password_confirmation" autocomplete="new-password" required>
-                        <button type="button" class="password-toggle" aria-label="Tampilkan password" aria-pressed="false">@include('partials.icon', ['name' => 'eye'])@include('partials.icon', ['name' => 'eye-off'])</button>
+                        <button type="button" class="password-toggle">@include('partials.icon', ['name' => 'eye'])@include('partials.icon', ['name' => 'eye-off'])</button>
                     </div>
 
                     <button type="submit" class="btn">Daftar</button>

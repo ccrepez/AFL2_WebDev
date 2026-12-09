@@ -29,13 +29,13 @@
                 <tbody>
                     @foreach ($galleries as $gallery)
                         <tr>
-                            <td>
+                            <td class="admin-table__photo">
                                 @if ($gallery->image)
                                     <img src="{{ $gallery->imageUrl() }}" alt="{{ $gallery->title }}" width="70" class="admin-thumb">
                                 @endif
                             </td>
-                            <td>{{ $gallery->title }}</td>
-                            <td>{{ $gallery->product ? $gallery->product->name : '-' }}</td>
+                            <td data-label="Judul">{{ $gallery->title }}</td>
+                            <td data-label="Produk">{{ $gallery->product ? $gallery->product->name : '-' }}</td>
                             <td class="admin-table__actions">
                                 <a href="{{ route('galleries.edit', $gallery) }}" class="btn btn--small btn--ghost">Edit</a>
 
