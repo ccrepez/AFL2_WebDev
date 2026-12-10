@@ -30,11 +30,10 @@ class FlavorController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'product_id' => 'required|integer|exists:products,id',
+            'product_id' => 'required|exists:products,id',
             'name' => 'required|string|min:2|max:50',
         ], [
             'product_id.required' => 'Pilih produknya dulu.',
-            'product_id.integer' => 'Produk yang dipilih tidak valid.',
             'product_id.exists' => 'Produk yang dipilih tidak ditemukan.',
             'name.required' => 'Nama rasa wajib diisi.',
             'name.string' => 'Nama rasa harus berupa teks.',
@@ -66,11 +65,10 @@ class FlavorController extends Controller
     public function update(Request $request, ProductFlavor $flavor)
     {
         $data = $request->validate([
-            'product_id' => 'required|integer|exists:products,id',
+            'product_id' => 'required|exists:products,id',
             'name' => 'required|string|min:2|max:50',
         ], [
             'product_id.required' => 'Pilih produknya dulu.',
-            'product_id.integer' => 'Produk yang dipilih tidak valid.',
             'product_id.exists' => 'Produk yang dipilih tidak ditemukan.',
             'name.required' => 'Nama rasa wajib diisi.',
             'name.string' => 'Nama rasa harus berupa teks.',
