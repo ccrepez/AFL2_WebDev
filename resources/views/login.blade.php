@@ -30,7 +30,7 @@
         </div>
     </section>
 
-    <div class="login-loading" role="status" hidden>
+    <div class="login-loading" hidden>
         <span class="login-loading__spinner"></span>
         <p>Sedang masuk...</p>
     </div>

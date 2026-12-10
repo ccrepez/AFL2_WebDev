@@ -18,9 +18,9 @@
         @endforeach
 
         <div class="wrap showreel__controls">
-            <div class="showreel__dots" role="tablist">
+            <div class="showreel__dots">
                 @foreach ($slides as $i => $slide)
-                    <button type="button" class="showreel__dot {{ $i === 0 ? 'is-active' : '' }}" data-slide="{{ $i }}" role="tab"></button>
+                    <button type="button" class="showreel__dot {{ $i === 0 ? 'is-active' : '' }}" data-slide="{{ $i }}"></button>
                 @endforeach
             </div>
         </div>

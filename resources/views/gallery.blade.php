@@ -12,7 +12,7 @@
 
     <section class="section section--tight">
         <div class="wrap">
-            <form action="{{ route('gallery') }}" method="GET" class="search-form" role="search">
+            <form action="{{ route('gallery') }}" method="GET" class="search-form">
                 @include('partials.icon', ['name' => 'search'])
                 <input type="text" name="search" value="{{ $search }}" placeholder="Cari foto, contoh: strawberry">
                 <button type="submit" class="btn btn--small">Cari</button>
